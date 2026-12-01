@@ -4,13 +4,13 @@ A from-scratch static recompilation research project targeting *Umamusume: Prett
 
 This repository tracks progress only. It contains no game assets, no keys, and no proprietary code.
 
-`█████░░░░░░░░░░░░░░░ 27%`
+`██████░░░░░░░░░░░░░░ 28%`
 
-- **Overall Progress:** ~27% — estimated honestly. The recompilation toolchain, static analysis, memory mapping and differential validation exist and are proven on a small validated set of functions. A large amount of work remains before anything runs on a device.
+- **Overall Progress:** ~28% — estimated honestly. The recompilation toolchain, static analysis, memory mapping and differential validation exist and are proven on a small validated set of functions. A large amount of work remains before anything runs on a device.
 
-- **Current Milestone:** M2.15 — COMPLETE. Manifest boundary and instruction-semantics audit, plus repair of every defect the audit proved.
+- **Current Milestone:** M2.16 — COMPLETE. Read-only accelerated-coverage audit and boot-readiness roadmap. No source, artifact or baseline was changed.
 
-- **Latest Achievement:** ARM64 semantics verified across three defect classes. Operand extension/ordering, variable-shift handling, 32-bit bit-counting/reversal, and memory register-offset sign extension are now all fixed and guarded by independent bit-level oracles (600 assertions for the newest classes, 235 for operands, 107 for immediates), each with negative mutants that reproduce the original defects. No shipped artifact changed behaviour.
+- **Latest Achievement:** The classes previously validated only by generator-vs-reference agreement are now independently verified against a from-scratch ARM64 model — arithmetic and condition-flag production, conditional selects and their aliases, conditional branches including the full split bit-index form, conditional compare, and multiply/divide at both widths. Nine thousand-plus host-side assertions (including compiled emitted C++ compared case-by-case to the model) pass with zero failures. The same audit measured the real instruction surface across all four modules and separated cheap coverage gaps from the boot-blocking ones.
 
 - **Completed:**
   - **M2.8–M2.9** — Native runtime prototype and host-side execution harness.
@@ -19,9 +19,10 @@ This repository tracks progress only. It contains no game assets, no keys, and n
   - **M2.12** — Second batch of validated functions.
   - **M2.13** — Data-segment mapping audit and base-address strategy decision.
   - **M2.14** — Base-0 data/BSS mapping, closure generation, differential robustness validation, call-site audit, and ARM64 immediate-semantics repair.
-  - **M2.15** — Whole-module read-only audit, repair of extended-register ordering and non-LSL register shifts, repair of 32-bit count-leading-zeros / bit-reversal and memory sign-extended index handling, independent oracles for each, and a validated manifest-boundary tightening.
+  - **M2.15** — Whole-module read-only audit; repair of extended-register ordering, non-LSL register shifts, 32-bit count-leading-zeros / bit-reversal, memory sign-extended index handling, PC-relative address generation, and division-by-zero undefined behaviour; independent oracles for each; plus a validated manifest-boundary tightening.
+  - **M2.16** — Accelerated-coverage audit (read-only): measured the real instruction surface across all four modules, independently verified the previously agreement-only semantics classes with a from-scratch ARM64 model, and produced a ranked boot-readiness roadmap. No source, artifact or baseline was changed.
 
-- **Next:** Extend independent-oracle coverage to the instruction classes that are still validated only by generator-vs-reference agreement, then continue toward broader closure generation.
+- **Next:** Build the control-flow spine — indirect call/branch support with a dispatch table — which is the hard dependency of every later boot milestone. Breadth work (flag-setting logicals, rotate, widening multiply, bitfield, atomics) follows once a real function graph can be called.
 
 - **Remaining:** Android compatibility, original game boot, and gameplay verification.
 
