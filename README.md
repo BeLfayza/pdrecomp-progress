@@ -1,5 +1,7 @@
 # Party Dash Android Recompilation
 
+## TARGETING GAME BOOT RIGHT NOW, MAYBE 1-2 DAYS UNTIL INGAME
+
 A from-scratch static recompilation research project targeting *Umamusume: Pretty Derby – Party Dash* on Android.
 
 This repository tracks progress only. It contains no game assets, no keys, and no proprietary code.
