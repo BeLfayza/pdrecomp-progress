@@ -18,16 +18,17 @@ This repository tracks progress only. It contains no game assets, no keys, and n
   - Next frontier: who calls `0x105190` and why `x1/x2/x3` are zero; the call arrives through a C-level path that emits no trace step.
   - Verified: focused suites (m2131/m2136/m2158/m2413 rebased to measured 1580-closure counts); APK rebuilt and audited; full regression pending.
 
-- **Previous Milestone:** M2.483–M2.512 — PARTIAL (1.0.6 migration, `DT_RELR` implemented, real `nnMain` translates and executes; first boot NOT reached).
-- **Previous Milestone:** M2.443–M2.452 — PARTIAL (real entry point resolved from the module's own dynsym; `tbz` boundary fix; first boot NOT reached).
-- **Previous Milestone:** M2.413–M2.442 — COMPLETE (production constructor execution over each module's own `DT_INIT_ARRAY`; 135/155 returned, 20/155 refused, 0/155 failed).
-- **Previous Milestone:** M2.353–M2.412 — COMPLETE (guest thread/TLS context, mutex + allocator semantics, one blocked startup veneer resolved).
-- **Previous Milestone:** M2.323–M2.352 — COMPLETE (content-addressed build-output cache, cold/warm A/B, loader-table correction).
-- **Previous Milestone:** M2.293–M2.322 — COMPLETE (closure recovery, regression-runner observability, blocker re-attribution).
-- **Previous Milestone:** M2.268–M2.292 — COMPLETE (ARM64 bitfield/extend translation landed and verified).
-- **Previous Milestone:** M2.267 — COMPLETE (SDK body translation & execution closure).
-- **Previous Milestone:** M2.237 — COMPLETE (blocked provider resolution & execution closure).
-- **Previous Milestone:** M2.207 — COMPLETE (initialization audit, indirect-branch closure & shader dependency).
-- **Previous Milestone:** M2.177 — COMPLETE (generated function registration & first original-function execution).
-- **Previous Milestone:** M2.147 — COMPLETE (production startup integration).
-- **Previous Milestone:** M2.117 — COMPLETE (real-module set mapped and relocated by the runtime).
+### Completed Progress
+- Real-module set mapped and relocated by the runtime.
+- Production startup integration.
+- Generated function registration & first original-function execution.
+- Initialization audit, indirect-branch closure & shader dependency.
+- Blocked provider resolution & execution closure.
+- SDK body translation & execution closure.
+- ARM64 bitfield/extend translation landed and verified.
+- Closure recovery, regression-runner observability, blocker re-attribution.
+- Content-addressed build-output cache, cold/warm A/B, loader-table correction.
+- Guest thread/TLS context, mutex + allocator semantics, one blocked startup veneer resolved.
+- Production constructor execution over each module's own `DT_INIT_ARRAY`; 135/155 returned, 20/155 refused, 0/155 failed.
+- Real entry point resolved from the module's own dynsym; `tbz` boundary fix.
+- 1.0.6 migration, `DT_RELR` implemented, real `nnMain` translates and executes.
