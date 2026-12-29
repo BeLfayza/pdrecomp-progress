@@ -10,13 +10,13 @@ This repository tracks progress only. It contains no game assets, no keys, and n
 
 - **Overall Progress:** ~38% — estimated honestly. Recompilation toolchain, static analysis, multi-module mapping, relocation, differential validation, indirect control flow, a resolved call graph and a verified execution engine running in the shipped arm64-v8a library exist. Boot still not reached.
 
-- **Current Milestone:** M2.515 — PARTIAL (1.0.6 migration; `nnMain` closure 1580 functions; CRT/OS-startup chain executes into `nn::init::Start`; first boot NOT reached).
-  - `nnMain` closure translated: 1580/1580 functions (main 172 / sdk 1403 / subsdk0 5); registered 1575/1580 (5 skipped), registry 1751; trap sites 696 indirect branch / 352 indirect call.
-  - 1.0.6 relocations: 90,443/90,451 applied (24,358 RELA / 12,158 JMPREL / 53,935 RELR; 8 unresolved `glslc*`).
-  - Constructors: 135/135 returned, 153/153 handled, 18/18 refused, 0/18 failed.
-  - Entry execution reaches `nn::init::Start` (`exefs/sdk 0x105190`) → `nnosInitialize` returns → faults at `0x1051c8 blr x21` with `x21=0` (`unresolved indirect call: target=0 site=0x1051c8`).
-  - Next frontier: who calls `0x105190` and why `x1/x2/x3` are zero; the call arrives through a C-level path that emits no trace step.
-  - Verified: focused suites (m2131/m2136/m2158/m2413 rebased to measured 1580-closure counts); APK rebuilt and audited; full regression pending.
+### Current State
+- `nnMain` closure translated: 1580/1580 functions (main 172 / sdk 1403 / subsdk0 5)
+- Registered: 1575/1580 (5 skipped), registry 1751
+- Trap sites: 696/696 indirect branch, 352/352 indirect call
+- 1.0.6 relocations: 90,443/90,451 applied (RELA 24,358 / JMPREL 12,158 / RELR 53,935; 8 unresolved `glslc*`)
+- Constructors: 135/135 returned, 153/153 handled, 18/18 refused, 0/18 failed
+- Entry execution: reaches `nn::init::Start` (`exefs/sdk 0x105190`), `nnosInitialize` returns, faults at `0x1051c8 blr x21` with `x21=0` (`unresolved indirect call: target=0 site=0x1051c8`)
 
 ### Completed Progress
 - Real-module set mapped and relocated by the runtime.
